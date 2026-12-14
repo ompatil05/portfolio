@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om Patil | Data Analyst & Data Engineer</title>
+<meta name="description" content="Om Patil - Data Analyst and Data Engineer specializing in Python, SQL, ETL pipelines, Snowflake and Power BI.">
+<meta name="theme-color" content="#242A32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23242A32'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --c1: #242A32; --c2: #454F5F; --c3: #64748B; --c4: #8F9CAE; --c5: #BBC3CE;
+    --white: #FFFFFF; --black: #0F1216; --mist: #F2F4F6; --radius: 14px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--white); color: var(--c1); font-family: "Instrument Sans", system-ui, sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 3px solid var(--c3); outline-offset: 3px; border-radius: 6px; }
+.container { width: min(1080px, 90%); margin: auto; }
+h1, h2, h3, h4 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.2; }
+section { padding: 85px 0; }
+.alt { background: var(--mist); }
+.section-title { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 12px; color: var(--black); }
+.section-desc { color: var(--c2); max-width: 620px; margin-bottom: 38px; }
+
+/* NAVIGATION */
+header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--c5); backdrop-filter: blur(12px); }
+nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.logo { font-size: 1.5rem; font-weight: 700; font-family: "Bricolage Grotesque", sans-serif; color: var(--black); }
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links a { color: var(--c2); font-size: .95rem; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--black); }
+
+/* HERO (centered, photo first) */
+.hero { background: var(--c1); color: var(--white); padding: 80px 0 85px; text-align: center; }
+.hero-content { max-width: 780px; margin: auto; display: flex; flex-direction: column; align-items: center; }
+.avatar {
+    width: clamp(170px, 26vw, 240px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+    border: 4px solid var(--c2);
+    background: var(--c2);
+    margin-bottom: 28px;
+}
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4rem); letter-spacing: -1.5px; }
+.hero-role { font-family: "Bricolage Grotesque", sans-serif; font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: var(--c5); font-weight: 500; margin-top: 6px; }
+.hero-description { color: var(--c5); font-size: 1.08rem; max-width: 650px; margin: 18px 0 32px; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.btn { display: inline-block; padding: 12px 26px; border: 1.5px solid var(--white); border-radius: 30px; font-weight: 600; transition: transform .2s, background .2s, color .2s; }
+.btn-primary { background: var(--white); color: var(--c1); }
+.btn-outline { color: var(--white); }
+.btn-outline:hover { background: var(--white); color: var(--c1); }
+.btn:hover { transform: translateY(-3px); }
+
+/* MEDALLION */
+.medallion { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 65px; border: 1px solid var(--c2); border-radius: var(--radius); overflow: hidden; background: var(--black); text-align: left; }
+.stage { padding: 30px; border-right: 1px solid var(--c2); border-top: 5px solid var(--tone); }
+.stage:last-child { border-right: none; }
+.stage h3 { font-size: 1.4rem; margin-bottom: 6px; color: var(--tone); }
+.stage p { color: var(--c4); font-size: .9rem; margin-bottom: 20px; }
+.stage-bars { display: grid; gap: 8px; color: var(--tone); }
+.stage-bars span { height: 8px; background: currentColor; border-radius: 5px; }
+.bronze { --tone: var(--c3); } .silver { --tone: var(--c4); } .gold { --tone: var(--c5); }
+.bronze .stage-bars span:nth-child(even) { width: 70%; opacity: .7; }
+.silver .stage-bars span { opacity: .85; }
+
+/*about*/
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
+.about-text p { color: var(--c2); margin-bottom: 16px; }
+.about-facts { list-style: none; background: var(--mist); border: 1px solid var(--c5); border-radius: var(--radius); padding: 24px; display: grid; gap: 16px; }
+.about-facts li { color: var(--c2); }
+.about-facts strong { display: block; color: var(--black); font-family: "Bricolage Grotesque", sans-serif; }
+
+/* PROJECTS */
+.projects { display: grid; gap: 24px; }
+.project-card { background: var(--white); border: 1px solid var(--c5); border-radius: var(--radius); padding: 32px; transition: border-color .25s, transform .25s; }
+.project-card:hover { border-color: var(--c1); transform: translateY(-3px); }
+.project-card h3 { font-size: 1.5rem; margin-bottom: 12px; color: var(--black); }
+.project-description { color: var(--c2); margin-bottom: 20px; }
+.tags { display: flex; flex-wrap: wrap; gap: 9px; list-style: none; margin-bottom: 24px; }
+.tags li { background: var(--mist); border: 1px solid var(--c5); border-radius: 20px; padding: 5px 12px; font-size: .82rem; color: var(--c2); }
+.project-result { border-left: 3px solid var(--c1); padding: 10px 16px; background: var(--mist); margin-bottom: 20px; color: var(--c2); }
+.project-result strong { color: var(--black); }
+details { border-top: 1px solid var(--c5); padding-top: 18px; }
+summary { color: var(--c1); cursor: pointer; font-weight: 700; }
+.details-content { padding-top: 18px; display: grid; gap: 15px; }
+.details-content h4 { margin-bottom: 4px; color: var(--black); }
+.details-content p { color: var(--c2); }
+.project-links { margin-top: 22px; }
+.project-links a { color: var(--c1); font-weight: 700; border-bottom: 2px solid var(--c5); }
+.project-links a:hover { border-color: var(--c1); }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.skill-card { padding: 27px; background: var(--white); border: 1px solid var(--c5); border-radius: var(--radius); }
+.skill-card h3 { color: var(--black); font-size: 1.2rem; margin-bottom: 15px; }
+.skill-card p { color: var(--c2); line-height: 2; }
+
+/* EXPERIENCE */
+.timeline { display: grid; gap: 30px; }
+.experience-item { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 25px 0; border-top: 1px solid var(--c5); }
+.experience-date { color: var(--c3); font-size: .95rem; font-weight: 600; }
+.experience-item h3 { font-size: 1.25rem; margin-bottom: 4px; color: var(--black); }
+.experience-item p { color: var(--c1); font-weight: 500; margin-bottom: 6px; }
+.experience-item li { color: var(--c2); }
+.experience-item ul { padding-left: 20px; }
+
+/* EDUCATION */
+.education-card { margin-top: 35px; padding: 28px; background: var(--mist); border: 1px solid var(--c5); border-radius: var(--radius); }
+.education-card h3 { color: var(--black); margin-bottom: 8px; }
+.education-card h4 { margin-bottom: 6px; color: var(--c1); }
+.education-card p { color: var(--c2); }
+
+/* CONTACT */
+.contact-section { background: var(--c1); color: var(--white); }
+.contact-section .section-title { color: var(--white); }
+.contact-card { background: var(--black); border: 1px solid var(--c2); border-radius: var(--radius); padding: 45px; }
+.contact-card h3 { color: var(--white); }
+.contact-card p { color: var(--c5); margin: 15px 0 25px; }
+.contact-email { color: var(--white); font-size: clamp(1.2rem, 4vw, 2rem); font-weight: 600; overflow-wrap: anywhere; border-bottom: 2px solid var(--c3); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 25px; margin-top: 25px; }
+.contact-links a { color: var(--c5); font-weight: 600; }
+.contact-links a:hover { color: var(--white); }
+
+footer { padding: 28px 0; background: var(--black); text-align: center; color: var(--c4); font-size: .9rem; }
+
+@media (max-width: 750px) {
+    section { padding: 65px 0; }
+    .hero { padding: 60px 0 60px; }
+    nav { flex-direction: column; padding: 15px 0; gap: 8px; }
+    .nav-links { gap: 18px; flex-wrap: wrap; justify-content: center; }
+    .medallion, .skills-grid { grid-template-columns: 1fr; }
+    .stage { border-right: none; border-bottom: 1px solid var(--c2); }
+    .stage:last-child { border-bottom: none; }
+    .experience-item { grid-template-columns: 1fr; gap: 8px; }
+    .project-card, .contact-card { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="container" aria-label="Main">
+
+        <a href="#home" class="logo">Om Patil</a>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li>
+                <a href="data%20analyst.pdf" target="_blank" rel="noopener">
+                    Resume
+                </a>
+            </li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+
+    <div class="hero-content">
+        <img class="avatar" src="C:\Users\om\Desktop\portfolio\assests\my_photo.jpeg" alt="Portrait of Om Patil" width="240" height="240">
+
+        <h1>Om Patil</h1>
+        <p class="hero-role">Data Analyst &amp; Data Engineer</p>
+
+        <p class="hero-description">
+            B.Tech (CSE) graduate with strong foundation in Python programming, software development lifecycle, and agile practices. 
+            Experienced in building data pipelines and backend workflows using Python, SQL, Tableau and Power BI. Quick learner with 
+            hands-on project delivery experience and a collaborative, problem-solving approach.
+        </p>
+
+        <div class="buttons">
+            <a href="#work" class="btn btn-primary">View Featured Projects ↓</a>
+            <a href="C:\Users\om\Desktop\portfolio\assests\data analyst.pdf" target="_blank" rel="noopener" class="btn btn-outline">View Résumé</a>
+            <a href="https://github.com/ompatil05" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+        </div>
+    </div>
+
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about-grid">
+        <div class="about-text">
+            <p><b>Hello, I'm Om Patil!</b></p>
+            <p>I'm a B.Tech graduate in Computer Science and Engineering from Tulsiramji Gaikwad Patil College of Engineering and Technology, Nagpur (2022–2026).</p>
+
+            <p>My interest in technology started with web development. Over time, I realized that I was more curious about working with data and understanding the stories behind it.</p>
+
+            <p>That's how I discovered Data Science. I started exploring Python, SQL, and data analysis, and gradually became interested in how data is collected, processed, transformed, and made useful.</p>
+
+            <p>I believe there's always something new to learn in technology. So, I keep learning, improving my skills, and taking on new challenges.</p>
+
+            <p><b>Curious by nature, a learner by choice.</b></p>
+        </div>
+
+        <ul class="about-facts">
+            <li><strong>Education</strong> B.Tech CSE, TGPCET Nagpur</li>
+            <li><strong>Programming</strong> Python(Numpy,Pandas,Matplotlib,Seaborn),SQL</li>
+            <li><strong>Tools & Platform</strong> Power Bi,Tableau,Databricks</li>
+            <li><strong>Data Engineering Concepts</strong>Medallion Architecture,PySpark,Gi &amp; GitHub</li>
+        </ul>
+    </div>
+
+
+<!-- PROJECTS -->
+<section id="work" class="alt">
+<div class="container">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-desc">Practical projects demonstrating my skills in data engineering, analytics, SQL and business intelligence.</p>
+
+    <div class="projects">
+
+        <article class="project-card">
+            <h3>Data Warehouse and Analytics Project</h3>
+           
+            <p class="project-description">
+                <p>Built a SQL Server Data Warehouse using Medallion Architecture, integrating CRM and ERP data through ETL pipelines and star schema modeling for business analytics.</p>
+            </p>
+
+             <ul class="tags">
+                <li>SQL Server</li><li>T-SQL</li><li>Data Warehousing</li><li>Medallion Architecture(ETL)</li>
+            </ul>
+
+            <div class="project-result"><strong>Project focus:</strong> Data ingestion, transformation, data quality and dimensional modeling.</div>
+            <details>
+                <summary>View project details</summary>
+                <div class="details-content">
+                    <div><h4>Problem</h4><p>Sales data was distributed across two source systems: CRM and ERP, making it difficult to maintain consistent, reliable, and integrated data for business analysis. Raw data also contained quality issues that needed to be addressed before generating meaningful insights.</p></div>
+                    <div><h4>Implementation</h4><p>
+                        <li><b>Design the architecture: <b>a modern data warehouse with three layers, bronze, silver and gold.</li>
+                        <li><b>Build the ETL pipelines: </b>load the source files and move the data through the layers.</li>
+                        <li><b>Model the data: </b>facts and dimensions, ready for reports.</li>
+                        <li><b>Analyze it: </b>answer business questions with SQL.</li>
+                    </p></div>
+                    <div><h4>Results</h4><p>Add verified row counts, load times and data-quality test results.</p></div>
+                </div>
+            </details>
+            <div class="project-links"><a href="https://github.com/ompatil05/SSMS_DW_ETL" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </article>
+
+        <article class="project-card">
+            <h3>Snowflake ETL &amp; Analytics Project</h3>
+            <p class="project-description">An end-to-end data project combining Python-based data processing, Snowflake warehousing and Power BI analytics.</p>
+            <ul class="tags">
+                <li>Python</li><li>Snowflake</li><li>AWS</li><li>Power BI</li><li>SQL</li>
+            </ul>
+            <div class="project-result"><strong>Project focus:</strong> Data pipelines, cloud warehousing and reporting.</div>
+            <details>
+                <summary>View project details</summary>
+                <div class="details-content">
+                    <div><h4>Problem</h4><p>Explain the business problem being solved.</p></div>
+                    <div><h4>Implementation</h4><p>Describe ingestion, transformation, Snowflake tables and dashboard development.</p></div>
+                    <div><h4>Results</h4><p>Add verified metrics and project outcomes.</p></div>
+                </div>
+            </details>
+            <div class="project-links"><a href="https://github.com/ompatil05" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </article>
+
+        <article class="project-card">
+            <h3>Power BI Business Intelligence Dashboard</h3>
+            <p class="project-description">Developed a business intelligence solution using data modeling, DAX measures and interactive reports to support data-driven decision-making.</p>
+            <ul class="tags">
+                <li>Power BI</li><li>DAX</li><li>Power Query</li><li>Data Modeling</li><li>Star Schema</li>
+            </ul>
+            <div class="project-result"><strong>Project focus:</strong> Data modeling, analytical measures and interactive reporting.</div>
+            <details>
+                <summary>View project details</summary>
+                <div class="details-content">
+                    <div><h4>Problem</h4><p>Explain the reporting requirements.</p></div>
+                    <div><h4>Implementation</h4><p>Describe data transformation, relationships, DAX measures and dashboard design.</p></div>
+                    <div><h4>Results</h4><p>Add dashboard screenshots and verified insights.</p></div>
+                </div>
+            </details>
+            <div class="project-links"><a href="https://github.com/ompatil05" target="_blank" rel="noopener noreferrer">View on GitHub →</a></div>
+        </article>
+
+    </div>
+</div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+<div class="container">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-desc">My professional experience and practical exposure.</p>
+
+    <div class="timeline">
+        <div class="experience-item">
+            <div class="experience-date">Jul 2025 – Dec 2025</div>
+            <div>
+                <h3>Data Science Intern</h3>
+                <p>Clustor Computing</p>
+                <ul>
+                    <li>Worked on SQL Server-based data processing and ETL.</li>
+                    <li>Worked with Medallion architecture and data completeness.</li>
+                </ul>
+            </div>
+        </div>
+
+    <div class="education-card">
+        <h3>Education</h3>
+        <h4>Bachelor of Technology – Computer Science and Engineering</h4>
+        <p>TGPCET, Nagpur | RTMNU</p>
+        <p>2022 – 2026 | CGPA: 7.87</p>
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+<div class="container">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-card">
+        <h3>Interested in working together?</h3>
+        <p>I am open to opportunities in Data Analytics, SQL Development and Data Engineering. Feel free to connect with me.</p>
+        <a class="contact-email" href="mailto:ompatil52003@gmail.com@gmail.com">ompatil52003@gmail.com</a>
+        <div class="contact-links">
+            <a href="https://www.linkedin.com/in/om-patil-7aa943337/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/ompatil05" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="C:\Users\om\Desktop\portfolio\data analyst.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">© 2026 Om Patil. Built with HTML and CSS.</div>
+</footer>
+
+</body>
+</html>
